@@ -1,14 +1,12 @@
 import mongoose from "mongoose";
-//just change
 const urlSchema = new mongoose.Schema({
     url: {
         type: String,
         required: true,
-        unique: true
     },
     status: {
         type: String,
-        enum: ['safe', 'malicious', 'phishing'],
+        enum: ['safe', 'malicious'],
         required: true
     },
     checked_at: {
@@ -25,8 +23,7 @@ const urlSchema = new mongoose.Schema({
             domain: {
                 name: {type: String}, 
                 message: {type:String}
-            }
-           },
+            }},
         source: {
             google: {
                 threatTypes: [String]
@@ -35,10 +32,9 @@ const urlSchema = new mongoose.Schema({
                 engine_name: String,
                 category: String,
                 result: String
-            }]
-        },
+            }]},
     }
 });
-
-const UrlCheck = mongoose.model('UrlCheck', urlSchema);
-export default UrlCheck;  
+urlSchema.index({ url: 1, checked_at: -1 });
+const UrlCheck = mongoose.model('UrlCheck', urlSchema)
+export default UrlCheck

@@ -22,7 +22,7 @@ const ProtectedRoute = ({ children }) => {
 }
 
 
-function App() {  
+function App() { 
   const { isChecking, checkAuth } = authUser();
   useEffect(() => {
     checkAuth();

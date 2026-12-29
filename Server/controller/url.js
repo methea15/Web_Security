@@ -112,7 +112,7 @@ export const checkingUrl = async (request, response) => {
         const nonDuplicate = [...new Set(allType)];
         const isThreat = nonDuplicate.length > 0;   
    
-        const data = {
+        const data = { 
             url: url,
             status: isThreat ? 'malicious' : 'safe',
             details: {
@@ -136,16 +136,13 @@ export const checkingUrl = async (request, response) => {
                     })) : []
                 },
             }};
-        let histories = await UrlCheck.findOneAndUpdate(
-            { url },
-            data,
-            {new: true, upsert: true}
-        );
+        let histories = await UrlCheck.create(data);
 
         response.json({
             isSafe: !isThreat,
             history: histories._id,
             analysis: {
+                url: url,
                 protocol: {
                     type: isSecure ? 'HTTPS' : 'HTTP',
                     secure: isSecure,

@@ -21,7 +21,6 @@ export const contentSchema = (item) => {
         }
     });
 }
-//work
 export const getHistories = async (req, res) => {
     try {
         const url = await UrlCheck.find({});
@@ -32,7 +31,7 @@ export const getHistories = async (req, res) => {
         res.status(500).json({ success: false, message: "Server error" });
     }
 }
-//work
+
 export const createHistories = async (req, res) => {
     const { url, status } = req.body;
     if (!url || !status) {

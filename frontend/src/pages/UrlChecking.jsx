@@ -8,7 +8,6 @@ export default function Urlchecking() {
     const [url, setUrl] = useState("");
     const [result, setResult] = useState(null);
     const [error, setError] = useState(null)
-    const [showResult, setShowResult] = useState(false);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -16,7 +15,6 @@ export default function Urlchecking() {
             alert("Please enter your URL...");
             return;
         }
-        setShowResult(true);
         setError(null);
         try {
             const res = await axios.post(`${API_URL}`, {url});
@@ -48,14 +46,14 @@ export default function Urlchecking() {
                             onChange={(e) => setUrl(e.target.value)}
                             placeholder="Enter URL to check" required />
                     <Button className="btn1" type="submit"
-                            disabled={showResult}> {showResult ? 'Checking' : 'Check URL'}</Button>
+                            >Check URL</Button>
                 </form>) : 
                 (<div className={`result: ${result.isSafe ? 'safe' : 'malicious'}`} >
                     <div className="scan_box">
                             <h3>Scan Results</h3>
                             <div className="result">
                             <strong>URL: </strong>
-                            <span>{result.analysis.domain.name}</span>
+                            <span>{result.analysis.url}</span> 
                             </div>
                             <div className="result">
                             <strong>Status: </strong>
